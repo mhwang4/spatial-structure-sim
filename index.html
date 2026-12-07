@@ -17,7 +17,8 @@
       <nav aria-label="섹션 메뉴">
         <a href="#years">연구보고서</a>
         <a href="#biz">사업보고서</a>
-        <a href="#maps">웹지도</a>
+        <a href="#tool">S-Sim</a>
+        <a href="#maps">분석콘텐츠</a>
         <a href="#events">행사 기록</a>
         <a href="#news">소식</a>
         <a href="#about">인용·문의</a>
@@ -30,22 +31,17 @@
       <div class="wrap">
         <p class="meta" id="hero-meta"></p>
         <h1 id="hero-title"></h1>
-        <p class="lede" id="hero-summary"></p>
-
-        <div class="tri" id="tri"></div>
-        <p class="legend">
-          <span><i style="background:var(--ink)"></i>인구가 많은 격자</span>
-          <span><i style="background:var(--line)"></i>인구가 적은 격자</span>
-          <span><i style="background:var(--hi);outline:1px solid var(--ink)"></i>중심지</span>
-          <span>실제 자료가 아닌 개념도입니다.</span>
-        </p>
-
-        <div class="btns cta">
-          <a class="btn" href="#maps">웹지도 보기</a>
-          <a class="btn btn-ghost" href="#years">보고서 보기</a>
+        <div class="purpose">
+          <b>연구 목적</b>
+          <p id="purpose"></p>
         </div>
-
-        <dl class="stats" id="stats"></dl>
+        <div class="intro">
+          <div class="prose" id="intro-text"></div>
+          <figure class="concept" id="concept">
+            <figcaption>콤팩트-네트워크 공간구조의 개념</figcaption>
+          </figure>
+        </div>
+        <div class="prose" id="intro-last"></div>
       </div>
     </section>
 
@@ -53,7 +49,6 @@
       <div class="wrap">
         <div class="head">
           <h2>연구보고서</h2>
-          <p>각 연도의 질문과 핵심 결과를 정리하고, 연구보고서와 요약본인 정책브리프로 연결합니다.</p>
         </div>
         <div class="cards" id="year-cards"></div>
       </div>
@@ -63,23 +58,33 @@
       <div class="wrap">
         <div class="head">
           <h2>사업보고서</h2>
-          <p>분석도구 개발, 온라인 콘텐츠 제작, 지식 교류 같은 지원사업의 성과를 정리합니다.</p>
         </div>
         <div class="cards" id="biz-cards"></div>
       </div>
     </section>
 
-    <section class="band plane" id="maps">
+    <section class="band plane" id="tool">
+      <div class="wrap split">
+        <div>
+          <h2 id="tool-title"></h2>
+          <p class="lede" id="tool-desc"></p>
+          <div class="btns cta" id="tool-btns"></div>
+        </div>
+        <ul class="points" id="tool-points"></ul>
+      </div>
+    </section>
+
+    <section class="band" id="maps">
       <div class="wrap">
         <div class="head">
-          <h2>웹지도</h2>
-          <p>준비 중인 지도는 공개되는 대로 이곳에 연결합니다.</p>
+          <h2>분석콘텐츠</h2>
+          <p>분석 결과를 웹지도 같은 온라인 콘텐츠로 만듭니다. 준비 중인 콘텐츠는 공개되는 대로 이곳에 연결합니다.</p>
         </div>
         <div class="cards" id="map-cards"></div>
       </div>
     </section>
 
-    <section class="band" id="events">
+    <section class="band plane" id="events">
       <div class="wrap">
         <div class="head">
           <h2>행사 기록</h2>
@@ -88,7 +93,7 @@
       </div>
     </section>
 
-    <section class="band plane" id="news">
+    <section class="band" id="news">
       <div class="wrap split">
         <h2>소식</h2>
         <ul class="news" id="news-list"></ul>

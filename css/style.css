@@ -1,29 +1,29 @@
 /* 색은 여기 변수만 고치면 사이트 전체에 적용됩니다.
-   남색 농담으로 면과 글자를 만들고, 강조색은 주황 하나만 씁니다.
-   웹지도 범례 색이 정해지면 --ink와 --hi를 그 색에 맞춥니다. */
+   파랑 농담으로 글자, 버튼, 면을 만들고, 강조색은 주황 하나만 씁니다.
+   웹지도 범례 색이 정해지면 --brand와 --hi를 그 색에 맞춥니다. */
 :root {
   color-scheme: light dark;
   --bg: #ffffff;
-  --ink: #12304a;   /* 글자와 버튼: 짙은 남색 */
-  --sub: #4a6076;   /* 보조 글자 */
-  --plane: #e6eef5; /* 옅은 파랑 면 */
-  --line: #c9d7e3;
-  --hi: #ff7a45;    /* 강조색: 주황 */
-  --foot: #12304a;  /* 하단 면 */
-  --foot-box: #1d4263;
+  --ink: #1c3a5e;   /* 글자: 남색 */
+  --sub: #56708a;   /* 보조 글자 */
+  --brand: #2874d0; /* 버튼과 선: 밝은 파랑 */
+  --plane: #eef5fc; /* 아주 옅은 파랑 면 */
+  --line: #d3e2f1;
+  --hi: #ff8f4d;    /* 강조색: 주황 */
+  --foot: #e2eefb;  /* 하단 면 */
 }
 
 /* 기기가 다크모드일 때 쓰는 색입니다. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1b28;
-    --ink: #e8f0f7;
-    --sub: #a5b8c9;
-    --plane: #172a3c;
-    --line: #2c4257;
-    --hi: #ff8a5c;
-    --foot: #08121b;
-    --foot-box: #172a3c;
+    --bg: #101c2a;
+    --ink: #e9f1fa;
+    --sub: #a9bccf;
+    --brand: #6fb0f5;
+    --plane: #182a3e;
+    --line: #2d4359;
+    --hi: #ff9a66;
+    --foot: #0b1520;
   }
 }
 
@@ -50,7 +50,7 @@ h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 900; }
 h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
 
 /* 키보드로 이동할 때 현재 위치를 표시합니다. */
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 
 .wrap { max-width: 1240px; margin: 0 auto; }
 /* band: 화면 전체 너비를 쓰는 가로 띠 하나입니다. */
@@ -82,60 +82,23 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
 .brand { font-size: 17px; font-weight: 900; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 15px; }
 .site-header nav a { color: var(--sub); }
-.site-header nav a:hover { color: var(--ink); }
+.site-header nav a:hover { color: var(--brand); }
 
 /* 첫 화면 */
 .meta { color: var(--sub); font-size: 14px; font-weight: 700; margin-bottom: 12px; }
 .lede { font-size: 17px; color: var(--sub); max-width: 42em; margin-top: 16px; }
 
-/* 연차별 도판 세 장 */
-.tri {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(12px, 2vw, 28px);
-  margin-top: clamp(28px, 4vw, 48px);
-}
-.tri figure { margin: 0; }
-.tri svg, .tri img { width: 100%; background: var(--plane); }
-.tri figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 10px;
-  align-items: baseline;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 2px solid var(--ink);
-}
-.tri b { font-size: 15px; }
-.tri span { font-size: 14px; color: var(--sub); }
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  margin-top: 14px;
-  font-size: 13px;
-  color: var(--sub);
-}
-.legend i {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: 6px;
-  vertical-align: -1px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9em, 1fr));
-  gap: 20px;
-  margin: 40px 0 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
-.stat { display: flex; flex-direction: column-reverse; }
-.stat dd { margin: 0; font-size: clamp(30px, 3.4vw, 40px); font-weight: 900; line-height: 1.1; }
-.stat dt { font-size: 14px; color: var(--sub); }
+/* 사업 소개: 연구 목적 상자 아래에서 왼쪽에 설명 두 단락, 오른쪽에 개념도를 놓고, 마지막 단락은 그 아래에 전체 너비로 씁니다. */
+.intro { display: grid; grid-template-columns: 1fr 460px; gap: 32px; align-items: start; } /* 그림 칸은 460px로 고정하고, 글 칸이 남은 너비를 씁니다. */ /* start: 글과 그림의 위쪽 끝을 맞춥니다. */
+#intro-last { margin-top: 1em; }
+.concept { margin: 0 auto; width: 100%; max-width: 460px; }
+.concept svg { width: 100%; }
+.concept figcaption { margin-top: 8px; font-size: 14px; color: var(--sub); text-align: center; }
+.prose p { font-size: 17px; line-height: 1.8; }
+.prose p + p { margin-top: 1em; }
+.purpose { margin: 28px 0; padding: 18px 22px; border-left: 4px solid var(--hi); background: var(--plane); }
+.purpose b { font-size: 14px; color: var(--brand); }
+.purpose p { margin-top: 4px; font-size: 20px; font-weight: 700; line-height: 1.6; }
 
 /* 버튼 */
 .btns { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -145,8 +108,8 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
   align-items: center;
   min-height: 44px;
   padding: 0 18px;
-  border: 2px solid var(--ink);
-  background: var(--ink);
+  border: 2px solid var(--brand);
+  background: var(--brand);
   color: var(--bg);
   font: inherit;
   font-size: 15px;
@@ -154,7 +117,7 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
   text-decoration: none;
   cursor: pointer;
 }
-.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost { background: transparent; color: var(--brand); }
 .btn-off { border-color: var(--line); background: transparent; color: var(--sub); cursor: default; }
 
 /* 섹션 제목과 오른쪽 설명 */
@@ -176,6 +139,11 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
 .year { background: var(--bg); padding: 24px; }
 /* 흰 면 위의 카드는 옅은 파랑으로 칠해 구분합니다. */
 .band:not(.plane) .year { background: var(--plane); }
+/* 연구보고서 카드 맨 위의 연도별 그림 */
+.year svg, .year img { width: 100%; border: 1px solid var(--line); }
+/* 연구보고서 카드의 주요 연구 내용 목록 */
+.steps { margin: 0; padding: 12px 0 0 1.3em; border-top: 1px solid var(--line); color: var(--sub); font-size: 15px; }
+.steps li + li { margin-top: 4px; }
 .label { color: var(--sub); font-size: 14px; font-weight: 700; }
 .year .q { color: var(--ink); font-size: 16px; font-weight: 500; border-left: 3px solid var(--hi); padding-left: 12px; }
 .thumb { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: var(--plane); }
@@ -183,14 +151,15 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
 .tag {
   width: max-content;
   padding: 2px 10px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--brand);
+  color: var(--brand);
   font-size: 13px;
   font-weight: 700;
 }
-.tag-on { background: var(--ink); color: var(--bg); }
+.tag-on { background: var(--brand); color: var(--bg); }
 
 /* 행사 기록 */
-.rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--brand); }
 .rows li {
   display: grid;
   grid-template-columns: 8.5em 1fr auto;
@@ -215,18 +184,21 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
 .news .date { font-size: clamp(20px, 2vw, 24px); font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .news .btn { margin-top: 8px; }
 
-/* 하단: 라이트모드와 다크모드에서 모두 어두운 면입니다. */
-footer { background: var(--foot); color: #e8f0f7; }
-footer :focus-visible { outline-color: var(--hi); }
+/* 분석 도구의 기능 목록 */
+.points { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--brand); }
+.points li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.points span { color: var(--sub); font-size: 15px; }
+
+/* 하단: 본문보다 조금 진한 파랑 면입니다. */
+footer { background: var(--foot); }
 footer .grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
 footer h2 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
-footer p { color: #b9c9d8; font-size: 15px; }
-footer .cite { margin-bottom: 12px; padding: 14px 16px; background: var(--foot-box); color: #e8f0f7; font-size: 14px; }
-footer .btn { border-color: #e8f0f7; background: #e8f0f7; color: #12304a; }
+footer p { color: var(--sub); font-size: 15px; }
+footer .cite { margin-bottom: 12px; padding: 14px 16px; background: var(--bg); color: var(--ink); font-size: 14px; }
 
 /* 900px 이하 화면에서는 카드를 세로로 쌓습니다. */
 @media (max-width: 900px) {
-  .cards { grid-template-columns: 1fr; }
+  .cards, .intro { grid-template-columns: 1fr; }
   .year { padding: 20px; }
   footer .grid { grid-template-columns: 1fr 1fr; }
   footer .grid > div:first-child { grid-column: 1 / -1; }
@@ -234,7 +206,7 @@ footer .btn { border-color: #e8f0f7; background: #e8f0f7; color: #12304a; }
 
 /* 600px 이하 화면(폰)에서는 도판과 목록도 세로로 쌓습니다. */
 @media (max-width: 600px) {
-  .tri, .split, .rows li, .news li, footer .grid { grid-template-columns: 1fr; }
+  .split, .rows li, .news li, footer .grid { grid-template-columns: 1fr; }
 }
 
 /* 움직임 줄이기를 켠 기기에서는 부드러운 스크롤을 끕니다. */
