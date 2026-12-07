@@ -110,7 +110,7 @@
     stats.appendChild(div);
   });
 
-  // 연차별 성과
+  // 연차별 연구보고서
   var years = document.getElementById("year-cards");
   S.years.forEach(function (y) {
     var card = el("article", "card year");
@@ -120,9 +120,22 @@
     card.appendChild(el("p", "", y.result));
     var btns = el("div", "btns");
     btns.appendChild(button("연구보고서", y.reportUrl));
-    btns.appendChild(button("사업보고서", y.bizReportUrl, true));
+    btns.appendChild(button("정책브리프", y.briefUrl, true));
     card.appendChild(btns);
     years.appendChild(card);
+  });
+
+  // 연차별 사업보고서
+  var biz = document.getElementById("biz-cards");
+  S.bizReports.forEach(function (b) {
+    var card = el("article", "card year");
+    card.appendChild(el("span", "label", b.label + " · " + b.year));
+    card.appendChild(el("h3", "", b.title));
+    card.appendChild(el("p", "", b.result));
+    var btns = el("div", "btns");
+    btns.appendChild(button("사업보고서", b.url));
+    card.appendChild(btns);
+    biz.appendChild(card);
   });
 
   // 웹지도
