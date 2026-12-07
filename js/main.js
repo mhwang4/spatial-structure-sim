@@ -217,12 +217,10 @@
   // 첫 화면
   fill("brand", S.shortTitle);
   fill("hero-meta", S.org + " · " + S.period);
-  fill("hero-title", S.title);
+  // "분석‧시뮬레이션"이 줄 끝에서 갈라지지 않도록 가운뎃점 앞뒤에 줄 바꿈 금지 문자(U+2060)를 넣습니다.
+  fill("hero-title", S.title.replace("‧", "⁠‧⁠"));
   var intro = document.getElementById("intro-text");
-  // 마지막 단락은 개념도 아래에 전체 너비로 놓습니다.
-  S.intro.forEach(function (p, i) {
-    (i < S.intro.length - 1 ? intro : document.getElementById("intro-last")).appendChild(el("p", "", p));
-  });
+  S.intro.forEach(function (p) { intro.appendChild(el("p", "", p)); });
   fill("purpose", S.purpose);
   var concept = document.getElementById("concept");
   concept.insertBefore(conceptFigure(), concept.firstChild);
@@ -335,4 +333,18 @@
       function () { copyBtn.textContent = "복사하지 못했습니다"; }
     );
   });
+
+  // 스크롤할 때 지금 보고 있는 섹션의 메뉴를 표시합니다.
+  // IntersectionObserver는 요소가 화면의 정해진 구역에 들어오고 나가는 때를 알려 주는 브라우저 기능입니다.
+  var links = document.querySelectorAll(".site-header nav a");
+  var watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) {
+        if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    });
+  }, { rootMargin: "-30% 0px -65% 0px" }); // 화면 위에서 30% 지점을 지나는 섹션을 현재 위치로 봅니다.
+  links.forEach(function (a) { watcher.observe(document.querySelector(a.getAttribute("href"))); });
 })();

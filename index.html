@@ -5,11 +5,22 @@
   <!-- 폰 화면에서 확대 없이 화면 너비에 맞춰 보이게 합니다. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>인구감소시대, 지역맞춤형 공간구조 분석‧시뮬레이션 모형 개발 연구</title>
-  <meta name="description" content="국토연구원의 공간구조 분석‧시뮬레이션 모형 개발 연구의 보고서, 웹지도, 행사 기록을 모은 사이트입니다.">
+  <meta name="description" content="국토연구원의 공간구조 분석‧시뮬레이션 모형 개발 연구(2024-2026년)의 보고서, 분석도구 S-Sim, 분석콘텐츠, 행사 기록을 모은 사이트입니다.">
+  <!-- 메신저나 SNS에 주소를 붙였을 때 나오는 미리보기 제목과 설명입니다. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="인구감소시대, 지역맞춤형 공간구조 분석‧시뮬레이션 모형 개발 연구">
+  <meta property="og:description" content="국토연구원의 공간구조 분석‧시뮬레이션 모형 개발 연구(2024-2026년)의 보고서, 분석도구 S-Sim, 분석콘텐츠, 행사 기록을 모은 사이트입니다.">
+  <!-- 브라우저 탭에 나오는 작은 아이콘입니다. 파일 없이 SVG를 주소 안에 직접 적었습니다. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232874d0'/%3E%3Cpath d='M9 11L23 11L16 23Z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='9' cy='11' r='3.5' fill='%23ff8f4d'/%3E%3Ccircle cx='23' cy='11' r='3.5' fill='%23ff8f4d'/%3E%3Ccircle cx='16' cy='23' r='3.5' fill='%23ff8f4d'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- 키보드 사용자가 Tab을 처음 누르면 나타나는 링크입니다. 메뉴를 건너뛰고 본문으로 갑니다. -->
+  <a class="skip" href="#top">본문으로 건너뛰기</a>
+  <!-- 자바스크립트가 꺼진 브라우저에서는 내용이 채워지지 않으므로 안내를 보여 줍니다. -->
+  <noscript><p class="noscript">이 사이트의 내용은 자바스크립트로 표시합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
   <!-- 본문 내용은 js/data.js에 있고, js/main.js가 아래 빈 자리에 채워 넣습니다. -->
   <header class="site-header">
     <div class="wrap">
@@ -35,13 +46,12 @@
           <b>연구 목적</b>
           <p id="purpose"></p>
         </div>
-        <div class="intro">
-          <div class="prose" id="intro-text"></div>
+        <!-- 그림을 글보다 먼저 두어야 글이 그림 옆을 따라 흐릅니다. -->
+        <div class="intro prose" id="intro-text">
           <figure class="concept" id="concept">
             <figcaption>콤팩트-네트워크 공간구조의 개념</figcaption>
           </figure>
         </div>
-        <div class="prose" id="intro-last"></div>
       </div>
     </section>
 

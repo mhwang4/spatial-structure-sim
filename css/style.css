@@ -83,15 +83,21 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 15px; }
 .site-header nav a { color: var(--sub); }
 .site-header nav a:hover { color: var(--brand); }
+/* 지금 보고 있는 섹션의 메뉴 */
+.site-header nav a[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px var(--hi); }
+
+/* 본문으로 건너뛰기 링크: 평소에는 화면 밖에 두었다가 키보드 포커스를 받으면 나타납니다. */
+.skip { position: absolute; left: -999px; top: 0; z-index: 10; padding: 12px 16px; background: var(--brand); color: var(--bg); font-weight: 700; }
+.skip:focus { left: 0; }
+.noscript { padding: 16px max(5vw, 16px); background: var(--plane); }
 
 /* 첫 화면 */
 .meta { color: var(--sub); font-size: 14px; font-weight: 700; margin-bottom: 12px; }
 .lede { font-size: 17px; color: var(--sub); max-width: 42em; margin-top: 16px; }
 
-/* 사업 소개: 연구 목적 상자 아래에서 왼쪽에 설명 두 단락, 오른쪽에 개념도를 놓고, 마지막 단락은 그 아래에 전체 너비로 씁니다. */
-.intro { display: grid; grid-template-columns: 1fr 460px; gap: 32px; align-items: start; } /* 그림 칸은 460px로 고정하고, 글 칸이 남은 너비를 씁니다. */ /* start: 글과 그림의 위쪽 끝을 맞춥니다. */
-#intro-last { margin-top: 1em; }
-.concept { margin: 0 auto; width: 100%; max-width: 460px; }
+/* 사업 소개: 개념도를 오른쪽에 띄우고(float), 글이 그림 옆과 아래를 따라 흐르게 합니다. */
+.intro { display: flow-root; } /* flow-root: 띄운 그림이 이 상자 밖으로 빠져나가지 않게 합니다. */
+.concept { float: right; width: 460px; max-width: 100%; margin: 6px 0 12px 36px; }
 .concept svg { width: 100%; }
 .concept figcaption { margin-top: 8px; font-size: 14px; color: var(--sub); text-align: center; }
 .prose p { font-size: 17px; line-height: 1.8; }
@@ -118,6 +124,9 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
   cursor: pointer;
 }
 .btn-ghost { background: transparent; color: var(--brand); }
+/* 마우스를 올리면 버튼 색이 조금 달라집니다. */
+a.btn, button.btn { transition: background-color 0.15s, color 0.15s; }
+a.btn:hover, button.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .btn-off { border-color: var(--line); background: transparent; color: var(--sub); cursor: default; }
 
 /* 섹션 제목과 오른쪽 설명 */
@@ -198,7 +207,10 @@ footer .cite { margin-bottom: 12px; padding: 14px 16px; background: var(--bg); c
 
 /* 900px 이하 화면에서는 카드를 세로로 쌓습니다. */
 @media (max-width: 900px) {
-  .cards, .intro { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  /* 좁은 화면에서는 그림을 띄우지 않고 글 아래 가운데에 놓습니다. */
+  .intro { display: flex; flex-direction: column; }
+  .concept { order: 1; float: none; margin: 24px auto 0; }
   .year { padding: 20px; }
   footer .grid { grid-template-columns: 1fr 1fr; }
   footer .grid > div:first-child { grid-column: 1 / -1; }
