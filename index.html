@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- 폰 화면에서 확대 없이 화면 너비에 맞춰 보이게 합니다. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>인구감소시대, 지역맞춤형 공간구조 분석‧시뮬레이션 모형 개발 연구</title>
+  <meta name="description" content="국토연구원의 공간구조 분석‧시뮬레이션 모형 개발 연구의 보고서, 웹지도, 행사 기록을 모은 사이트입니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 본문 내용은 js/data.js에 있고, js/main.js가 아래 빈 자리에 채워 넣습니다. -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" id="brand" href="#top"></a>
+      <nav aria-label="섹션 메뉴">
+        <a href="#years">연차별 성과</a>
+        <a href="#maps">웹지도</a>
+        <a href="#events">행사 기록</a>
+        <a href="#news">소식</a>
+        <a href="#about">인용·문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="band">
+      <div class="wrap">
+        <p class="meta" id="hero-meta"></p>
+        <h1 id="hero-title"></h1>
+        <p class="lede" id="hero-summary"></p>
+
+        <div class="tri" id="tri"></div>
+        <p class="legend">
+          <span><i style="background:var(--ink)"></i>인구가 많은 격자</span>
+          <span><i style="background:var(--line)"></i>인구가 적은 격자</span>
+          <span><i style="background:var(--hi);outline:1px solid var(--ink)"></i>중심지</span>
+          <span>실제 자료가 아닌 개념도입니다.</span>
+        </p>
+
+        <div class="btns cta">
+          <a class="btn" href="#maps">웹지도 보기</a>
+          <a class="btn btn-ghost" href="#years">연차별 보고서 보기</a>
+        </div>
+
+        <dl class="stats" id="stats"></dl>
+      </div>
+    </section>
+
+    <section class="band plane" id="years">
+      <div class="wrap">
+        <div class="head">
+          <h2>연차별 성과</h2>
+          <p>연차별 질문과 핵심 결과를 정리하고, 연구보고서와 사업보고서로 연결합니다.</p>
+        </div>
+        <div class="cards" id="year-cards"></div>
+      </div>
+    </section>
+
+    <section class="band" id="maps">
+      <div class="wrap">
+        <div class="head">
+          <h2>웹지도</h2>
+          <p>준비 중인 지도는 공개되는 대로 이곳에 연결합니다.</p>
+        </div>
+        <div class="cards" id="map-cards"></div>
+      </div>
+    </section>
+
+    <section class="band plane" id="events">
+      <div class="wrap">
+        <div class="head">
+          <h2>행사 기록</h2>
+        </div>
+        <ul class="rows" id="event-list"></ul>
+      </div>
+    </section>
+
+    <section class="band" id="news">
+      <div class="wrap split">
+        <h2>소식</h2>
+        <ul class="news" id="news-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band" id="about">
+    <div class="wrap grid">
+      <div>
+        <h2>권장 인용 문구</h2>
+        <p class="cite" id="citation"></p>
+        <button type="button" class="btn" id="copy-citation">인용 문구 복사</button>
+      </div>
+      <div>
+        <h2>연구진</h2>
+        <p id="team"></p>
+      </div>
+      <div>
+        <h2>이용 조건</h2>
+        <p id="license"></p>
+      </div>
+      <div>
+        <h2>문의</h2>
+        <p id="contact"></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
