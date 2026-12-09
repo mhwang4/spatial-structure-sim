@@ -35,23 +35,22 @@
     document.getElementById(id).textContent = text;
   }
 
-  // 연구 흐름도에 넣는 개념도 세 장을 그립니다. 실제 자료가 아니라 각 연도의 연구 내용을 단순하게 나타낸 그림입니다.
+  // 연구보고서 카드에 넣는 개념도 세 장을 그립니다. 실제 자료가 아니라 각 연도의 연구 내용을 단순하게 나타낸 그림입니다.
   // 1: 격자 인구 위의 정책관심구역(주황 격자)과 영향권(점선)
-  // 2: 중심지(주황 원), 중심지 간 연계(주황 선), 생활권 경계(실선)
-  // 3: 분석도구 S-Sim과 계획의 수립·협의·점검 단계
+  // 2: 격자를 묶어 만든 기초생활권(가는 선)과 지역생활권(굵은 선과 면 색), 생활중심지(작은 원)와 지역중심지(주황 원)
+  // 3: 1·2차년도 모형을 묶은 S-Sim과, S-Sim을 쓰는 계획의 수립·협의·점검 단계
   var COLS = 24, ROWS = 15, CELL = 10, W = COLS * CELL, H = ROWS * CELL;
-  var PEAKS = [ // 인구가 모인 곳 (x, y는 0~1 위치, a는 높이, s는 퍼진 정도, r은 중심지 원의 크기)
-    { x: 0.3, y: 0.45, a: 1, s: 0.13, r: 8 },
-    { x: 0.72, y: 0.32, a: 0.62, s: 0.09, r: 5.5 },
-    { x: 0.58, y: 0.78, a: 0.48, s: 0.08, r: 5.5 },
-    { x: 0.12, y: 0.82, a: 0.3, s: 0.06, r: 4 }
+  var PEAKS = [ // 인구가 모인 곳 (x, y는 0~1 위치, a는 높이, s는 퍼진 정도)
+    { x: 0.3, y: 0.45, a: 1, s: 0.13 },
+    { x: 0.72, y: 0.32, a: 0.62, s: 0.09 },
+    { x: 0.58, y: 0.78, a: 0.48, s: 0.08 },
+    { x: 0.12, y: 0.82, a: 0.3, s: 0.06 }
   ];
-  var LINKS = [[0, 1], [0, 2], [0, 3], [1, 2]]; // 서로 연계된 중심지 쌍
   function px(p) { return p.x * (COLS - 1) * CELL + CELL / 2; }
   function py(p) { return p.y * (ROWS - 1) * CELL + CELL / 2; }
 
-  // 격자 인구를 그립니다. stage 1에서는 중심 격자를 정책관심구역으로 칠합니다.
-  function gridCells(stage) {
+  // 1번 그림: 격자 인구를 그리고, 중심 격자를 정책관심구역으로 칠한 뒤 둘레에 영향권을 점선으로 그립니다.
+  function zones() {
     var seed = 20260; // 매번 같은 그림이 나오도록 고정한 난수 씨앗
     function rand() { return (seed = seed * 16807 % 2147483647) / 2147483647; }
     var h = "";
@@ -63,25 +62,18 @@
           d += p.a * Math.exp(-((u - p.x) * (u - p.x) + (v - p.y) * (v - p.y)) / (2 * p.s * p.s));
         });
         var pos = 'x="' + (c * CELL + 0.5) + '" y="' + (r * CELL + 0.5) + '" width="' + (CELL - 1) + '" height="' + (CELL - 1) + '"';
-        var isZone = stage === 1 && PEAKS.slice(0, 3).some(function (p) {
+        var isZone = PEAKS.slice(0, 3).some(function (p) {
           return Math.abs(u - p.x) < 0.05 && Math.abs(v - p.y) < 0.08;
         });
         if (isZone) {
           h += "<rect " + pos + ' style="fill:var(--hi)"/>';
           continue;
         }
-        // 2번 그림은 경계선이 잘 보이도록 격자를 옅게 칠합니다.
-        var pct = Math.round(Math.min(1, d) * (stage === 1 ? 80 : 40));
+        var pct = Math.round(Math.min(1, d) * 80);
         if (pct < 8) continue;
         h += "<rect " + pos + ' style="fill:color-mix(in srgb,var(--brand) ' + pct + '%,var(--plane))"/>';
       }
     }
-    return h;
-  }
-
-  // 1번 그림: 정책관심구역 둘레에 영향권을 점선으로 그립니다.
-  function zones() {
-    var h = gridCells(1);
     PEAKS.slice(0, 3).forEach(function (p) {
       h += '<circle cx="' + px(p) + '" cy="' + py(p) + '" r="' + (p.s * W * 0.95) +
         '" style="fill:none;stroke:var(--brand);stroke-width:1.4;stroke-dasharray:4 3"/>';
@@ -89,51 +81,89 @@
     return h;
   }
 
-  // 2번 그림: 격자마다 가장 가까운 중심지를 찾아, 소속이 바뀌는 자리에 생활권 경계를 긋습니다.
+  // 2번 그림: 중심지 둘레의 격자를 가장 가까운 중심지의 기초생활권으로 묶고, 기초생활권을 다시 지역생활권으로 묶습니다.
+  // 생활권이 그림 테두리에서 잘리지 않도록, 중심지에서 r보다 먼 격자는 비워 둡니다.
+  var CENTERS = [ // 중심지 (g는 속한 지역생활권 번호, main은 지역중심지 여부, r은 배후권의 반지름)
+    { x: 0.3, y: 0.48, g: 0, main: true, r: 34 },
+    { x: 0.14, y: 0.2, g: 0, r: 24 }, { x: 0.15, y: 0.78, g: 0, r: 24 }, { x: 0.4, y: 0.8, g: 0, r: 24 }, { x: 0.42, y: 0.2, g: 0, r: 24 },
+    { x: 0.72, y: 0.3, g: 1, main: true, r: 34 },
+    { x: 0.87, y: 0.2, g: 1, r: 24 }, { x: 0.6, y: 0.5, g: 1, r: 24 }, { x: 0.88, y: 0.52, g: 1, r: 24 },
+    { x: 0.68, y: 0.74, g: 2, main: true, r: 34 },
+    { x: 0.87, y: 0.8, g: 2, r: 24 }
+  ];
+  var TINTS = [34, 14, 54]; // 지역생활권마다 다르게 칠하는 파랑의 진하기(%)
   function catchments() {
-    var h = gridCells(2);
-    function nearest(c, r) {
-      var best = 0, bestD = Infinity;
-      PEAKS.forEach(function (p, i) {
-        var dx = c * CELL + CELL / 2 - px(p), dy = r * CELL + CELL / 2 - py(p);
-        if (dx * dx + dy * dy < bestD) { bestD = dx * dx + dy * dy; best = i; }
+    // 격자가 속한 중심지의 번호를 돌려줍니다. 어느 생활권에도 들지 않으면 -1입니다.
+    function member(c, r) {
+      if (c < 0 || r < 0 || c >= COLS || r >= ROWS) return -1;
+      var best = -1, bestD = Infinity, inside = false;
+      CENTERS.forEach(function (p, i) {
+        var dx = c * CELL + CELL / 2 - px(p), dy = r * CELL + CELL / 2 - py(p), d = dx * dx + dy * dy;
+        if (d <= p.r * p.r) inside = true;
+        if (d < bestD) { bestD = d; best = i; }
       });
-      return best;
+      return inside ? best : -1;
     }
-    var path = "";
-    for (var r = 0; r < ROWS; r++) {
-      for (var c = 0; c < COLS; c++) {
-        var me = nearest(c, r);
-        if (c + 1 < COLS && nearest(c + 1, r) !== me) path += "M" + (c + 1) * CELL + " " + r * CELL + "v" + CELL;
-        if (r + 1 < ROWS && nearest(c, r + 1) !== me) path += "M" + c * CELL + " " + (r + 1) * CELL + "h" + CELL;
+    function group(i) { return i < 0 ? -1 : CENTERS[i].g; }
+    var h = "", thin = "", thick = "";
+    for (var r = -1; r < ROWS; r++) {
+      for (var c = -1; c < COLS; c++) {
+        var me = member(c, r);
+        if (me >= 0) {
+          h += '<rect x="' + (c * CELL + 0.5) + '" y="' + (r * CELL + 0.5) + '" width="' + (CELL - 1) + '" height="' + (CELL - 1) +
+            '" style="fill:color-mix(in srgb,var(--brand) ' + TINTS[group(me)] + '%,var(--bg))"/>';
+        }
+        // 옆 격자와 아래 격자의 소속이 다르면 그 사이에 경계선을 긋습니다.
+        [[c + 1, r, "M" + (c + 1) * CELL + " " + r * CELL + "v" + CELL], [c, r + 1, "M" + c * CELL + " " + (r + 1) * CELL + "h" + CELL]].forEach(function (n) {
+          var other = member(n[0], n[1]);
+          if (group(other) !== group(me)) thick += n[2];
+          else if (other !== me) thin += n[2];
+        });
       }
     }
-    h += '<path d="' + path + '" style="fill:none;stroke:var(--brand);stroke-width:1.6;stroke-linecap:square"/>';
-    LINKS.forEach(function (l) {
-      var a = PEAKS[l[0]], b = PEAKS[l[1]];
-      h += '<line x1="' + px(a) + '" y1="' + py(a) + '" x2="' + px(b) + '" y2="' + py(b) + '" style="stroke:var(--hi);stroke-width:2"/>';
+    h += '<path d="' + thin + '" style="fill:none;stroke:var(--brand);stroke-width:1.2;stroke-linecap:square"/>';
+    h += '<path d="' + thick + '" style="fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:square"/>';
+    // 생활중심지를 지역중심지와 잇고, 지역중심지끼리 잇습니다.
+    var mains = CENTERS.filter(function (p) { return p.main; });
+    CENTERS.forEach(function (p) {
+      if (p.main) return;
+      var m = mains[p.g];
+      h += '<line x1="' + px(p) + '" y1="' + py(p) + '" x2="' + px(m) + '" y2="' + py(m) + '" style="stroke:var(--ink);stroke-width:1"/>';
     });
-    PEAKS.forEach(function (p) {
-      h += '<circle cx="' + px(p) + '" cy="' + py(p) + '" r="' + p.r + '" style="fill:var(--hi);stroke:var(--bg);stroke-width:1.5"/>';
+    [[0, 1], [0, 2], [1, 2]].forEach(function (l) {
+      var a = mains[l[0]], b = mains[l[1]];
+      h += '<line x1="' + px(a) + '" y1="' + py(a) + '" x2="' + px(b) + '" y2="' + py(b) + '" style="stroke:var(--hi);stroke-width:2.4"/>';
+    });
+    CENTERS.forEach(function (p) {
+      h += p.main
+        ? '<circle cx="' + px(p) + '" cy="' + py(p) + '" r="7.5" style="fill:var(--hi);stroke:var(--bg);stroke-width:1.8"/>'
+        : '<circle cx="' + px(p) + '" cy="' + py(p) + '" r="3.2" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.4"/>';
     });
     return h;
   }
 
-  // 3번 그림: 가운데 S-Sim과 둘레의 계획 단계 세 개를 그립니다.
+  // 3번 그림: 왼쪽의 1·2차년도 모형이 가운데 S-Sim으로 묶이고, S-Sim이 오른쪽의 계획 단계 세 개에 쓰입니다.
   function planCycle() {
-    var cx = W / 2, cy = H / 2 + 2, rx = 80, ry = 46;
     var text = 'style="font-size:10px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:';
-    var h = '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry +
-      '" style="fill:none;stroke:var(--brand);stroke-width:1.4;stroke-dasharray:4 3"/>';
-    var nodes = [["계획 수립", -90], ["계획 협의", 30], ["계획 점검", 150]];
-    nodes.forEach(function (n) {
-      var x = cx + rx * Math.cos(n[1] * Math.PI / 180), y = cy + ry * Math.sin(n[1] * Math.PI / 180);
-      h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" style="stroke:var(--hi);stroke-width:2"/>';
-      h += '<rect x="' + (x - 31) + '" y="' + (y - 12) + '" width="62" height="24" rx="3" style="fill:var(--bg);stroke:var(--brand);stroke-width:1.4"/>';
-      h += '<text x="' + x + '" y="' + y + '" ' + text + 'var(--ink)">' + n[0] + "</text>";
+    // 화살촉 모양을 한 번 정해 두고 선 끝에 붙여 씁니다.
+    var h = '<defs><marker id="arr-plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">' +
+      '<path d="M0 0L10 5L0 10z" style="fill:var(--brand)"/></marker></defs>';
+    function box(x, y, w, bh, label) {
+      return '<rect x="' + (x - w / 2) + '" y="' + (y - bh / 2) + '" width="' + w + '" height="' + bh + '" rx="3" style="fill:var(--bg);stroke:var(--brand);stroke-width:1.4"/>' +
+        '<text x="' + x + '" y="' + y + '" ' + text + 'var(--ink)">' + label + "</text>";
+    }
+    function arrow(x1, y1, x2, y2) {
+      return '<path d="M' + x1 + " " + y1 + "L" + x2 + " " + y2 + '" marker-end="url(#arr-plan)" style="stroke:var(--brand);stroke-width:1.6;fill:none"/>';
+    }
+    var cy = H / 2;
+    h += box(39, 48, 68, 26, "1차년도 모형") + box(39, 102, 68, 26, "2차년도 모형");
+    h += arrow(73, 48, 93, cy - 8) + arrow(73, 102, 93, cy + 8);
+    [["계획 수립", 30], ["계획 협의", cy], ["계획 점검", 120]].forEach(function (n, i) {
+      h += arrow(147, cy + (i - 1) * 9, 171, n[1]);
+      h += box(204, n[1], 62, 26, n[0]);
     });
-    h += '<rect x="' + (cx - 33) + '" y="' + (cy - 15) + '" width="66" height="30" rx="3" style="fill:var(--hi)"/>';
-    h += '<text x="' + cx + '" y="' + cy + '" ' + text + '#14283d;font-size:12px">S-Sim</text>';
+    h += '<rect x="94" y="' + (cy - 24) + '" width="52" height="48" rx="3" style="fill:var(--hi)"/>';
+    h += '<text x="120" y="' + cy + '" ' + text + '#14283d;font-size:13px">S-Sim</text>';
     return h;
   }
 
@@ -293,16 +323,59 @@
 
   // 행사 기록
   var events = document.getElementById("event-list");
+  // 연도별 탭을 목록 위에 만듭니다. 탭을 누르면 그 연도의 행사만 보입니다.
+  var tabs = el("div", "tabs");
+  tabs.setAttribute("role", "group");
+  tabs.setAttribute("aria-label", "연도 선택");
+  events.parentNode.insertBefore(tabs, events);
+  function showYear(year) {
+    tabs.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.textContent === year ? "true" : "false");
+    });
+    events.querySelectorAll("li").forEach(function (li) { li.hidden = li.dataset.year !== year; });
+  }
+  // 탭은 사업 기간인 2024, 2025, 2026 순서로 고정해 둡니다.
+  var YEARS = ["2024", "2025", "2026"];
+  YEARS.forEach(function (year) {
+    var tab = el("button", "tab", year);
+    tab.type = "button";
+    tab.addEventListener("click", function () { showYear(year); });
+    tabs.appendChild(tab);
+  });
+  var lastYear = "";
   S.events.forEach(function (e) {
+    // 날짜의 앞 네 자리가 연도입니다. 날짜를 모르는 행사는 바로 위 행사의 연도에 둡니다.
+    var year = /^\d{4}/.test(e.date) ? e.date.slice(0, 4) : lastYear;
+    lastYear = year;
     var li = el("li");
+    li.dataset.year = year;
     li.appendChild(el("span", "date", e.date));
     var body = el("div");
     body.appendChild(el("b", "", e.name));
+    // 자료 페이지가 있는 행사는 행사명 끝에 작은 버튼을 붙입니다.
+    if (e.url) {
+      var more = el("a", "btn-mini", "자료 보기");
+      more.href = e.url;
+      // 외부 사이트는 새 탭에서 엽니다.
+      if (e.url.indexOf("http") === 0) {
+        more.target = "_blank";
+        more.rel = "noopener";
+      }
+      body.appendChild(more);
+    }
     body.appendChild(el("p", "", e.desc));
     li.appendChild(body);
-    if (e.url) li.appendChild(button("자료 보기", e.url, true));
     events.appendChild(li);
   });
+  // 기록이 없는 연도에는 "준비 중" 줄을 넣습니다.
+  YEARS.forEach(function (year) {
+    if (events.querySelector('li[data-year="' + year + '"]')) return;
+    var empty = el("li", "", "준비 중");
+    empty.dataset.year = year;
+    events.appendChild(empty);
+  });
+  // 처음에는 가장 최근 연도를 보여 줍니다.
+  showYear(YEARS[YEARS.length - 1]);
 
   // 소식
   var news = document.getElementById("news-list");
@@ -317,22 +390,13 @@
   });
 
   // 하단
-  fill("team", S.team);
-  fill("citation", S.citation);
+  fill("host", S.host);
   fill("license", S.license);
-  fill("contact", S.contact);
-
-  // 인용 문구 복사 버튼
-  var copyBtn = document.getElementById("copy-citation");
-  copyBtn.addEventListener("click", function () {
-    navigator.clipboard.writeText(S.citation).then(
-      function () {
-        copyBtn.textContent = "복사했습니다";
-        setTimeout(function () { copyBtn.textContent = "인용 문구 복사"; }, 1600);
-      },
-      function () { copyBtn.textContent = "복사하지 못했습니다"; }
-    );
-  });
+  // 문의 문구에서 "메일"이라는 낱말만 메일 쓰기 링크로 바꿉니다.
+  var contact = document.getElementById("contact"), cut = S.contact.indexOf("메일");
+  var mail = el("a", "", "메일");
+  mail.href = "mailto:" + S.contactEmail;
+  contact.append(S.contact.slice(0, cut), mail, S.contact.slice(cut + 2));
 
   // 스크롤할 때 지금 보고 있는 섹션의 메뉴를 표시합니다.
   // IntersectionObserver는 요소가 화면의 정해진 구역에 들어오고 나가는 때를 알려 주는 브라우저 기능입니다.

@@ -155,6 +155,9 @@ a.btn:hover, button.btn:hover { background: var(--ink); border-color: var(--ink)
 .steps li + li { margin-top: 4px; }
 .label { color: var(--sub); font-size: 14px; font-weight: 700; }
 .year .q { color: var(--ink); font-size: 16px; font-weight: 500; border-left: 3px solid var(--hi); padding-left: 12px; }
+/* 연구보고서 카드 세 장의 그림, 연도, 제목, 질문, 설명, 목록, 버튼이 같은 높이에서 시작하도록 줄을 맞춥니다.
+   subgrid는 카드 안의 줄 높이를 바깥 격자(.cards)의 줄에 맞추는 기능입니다. */
+#year-cards .year { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 12px; align-items: start; }
 .thumb { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: var(--plane); }
 .plane .thumb { background: var(--bg); }
 .tag {
@@ -178,7 +181,27 @@ a.btn:hover, button.btn:hover { background: var(--ink); border-color: var(--ink)
   border-bottom: 1px solid var(--line);
 }
 .rows .date { font-weight: 700; font-variant-numeric: tabular-nums; }
+/* 행사/활동 기록의 연도 탭. 고른 연도의 행사만 보이고 나머지는 hidden 속성으로 숨깁니다. */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tab { min-width: 76px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--brand); background: transparent; color: var(--brand); font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.tab[aria-pressed="true"] { background: var(--brand); color: var(--bg); }
+.rows li[hidden] { display: none; }
 .rows p { margin-top: 4px; color: var(--sub); font-size: 15px; }
+/* 행사명 끝에 붙는 작은 "자료 보기" 버튼 */
+.btn-mini { display: inline-block; margin-left: 10px; padding: 1px 9px; border: 1.5px solid var(--brand); color: var(--brand); font-size: 13px; font-weight: 700; text-decoration: none; vertical-align: 1px; transition: background-color 0.15s, color 0.15s; }
+.btn-mini:hover { background: var(--brand); color: var(--bg); }
+/* 행사 자료 페이지(events/행사폴더/index.html)의 제목과 자료 링크 목록 */
+.event-page h1 { font-size: clamp(24px, 3vw, 34px); }
+.event-page h1 + p { margin-top: 16px; }
+.event-page h2 { margin-top: 36px; font-size: 20px; }
+/* 행사 자료 페이지에 넣는 유튜브 영상. 가로세로 비율을 16:9로 유지합니다. */
+.video { display: block; position: relative; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; margin: 12px 0 16px; border: 0; background: var(--plane); }
+/* 영상 대신 보여 주는 미리보기 그림과 그 위의 안내 버튼 */
+.video img { width: 100%; height: 100%; object-fit: cover; }
+.video span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 22px; background: var(--brand); color: #fff; font-weight: 700; }
+.files { list-style: none; margin: 10px 0 0; padding: 0; font-size: 16px; }
+.files a { display: inline-block; padding: 5px 0; color: var(--brand); font-weight: 500; }
+.files a::before { content: "PDF"; display: inline-block; margin-right: 8px; padding: 1px 6px; border: 1.5px solid var(--brand); font-size: 12px; font-weight: 700; }
 
 /* 소식: 왼쪽에 제목, 오른쪽에 목록 */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); }
@@ -200,10 +223,9 @@ a.btn:hover, button.btn:hover { background: var(--ink); border-color: var(--ink)
 
 /* 하단: 본문보다 조금 진한 파랑 면입니다. */
 footer { background: var(--foot); }
-footer .grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+footer .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
 footer h2 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
 footer p { color: var(--sub); font-size: 15px; }
-footer .cite { margin-bottom: 12px; padding: 14px 16px; background: var(--bg); color: var(--ink); font-size: 14px; }
 
 /* 900px 이하 화면에서는 카드를 세로로 쌓습니다. */
 @media (max-width: 900px) {

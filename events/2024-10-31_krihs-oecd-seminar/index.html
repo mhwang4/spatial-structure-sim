@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KRIHS-OECD 2024 Knowledge Exchange Seminar of Geospatial Data Sciences</title>
+  <meta name="description" content="2024년 10월 31일에 열린 KRIHS-OECD 2024 Knowledge Exchange Seminar of Geospatial Data Sciences의 영상입니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <!-- 행사 페이지는 사이트 루트에서 두 단계 아래에 있으므로 ../../로 올라가 같은 스타일 파일을 씁니다. -->
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <!-- 행사 자료 페이지는 data.js를 쓰지 않고, 내용을 이 파일에 직접 적습니다. -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../index.html">공간구조 분석·시뮬레이션 모형 개발 연구</a>
+      <nav aria-label="돌아가기">
+        <a href="../../index.html#events">행사/활동 기록</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="band">
+      <div class="wrap event-page">
+        <p class="meta">2024.10.31</p>
+        <h1>KRIHS-OECD 2024 Knowledge Exchange Seminar of Geospatial Data Sciences</h1>
+        <p class="prose">장래인구 추계방법과 중심지·기능연계권 분석 방법의 국제 동향을 공유했습니다.</p>
+
+        <h2>영상</h2>
+        <!-- 처음에는 영상의 미리보기 그림을 보여 줍니다. 그림을 누르면 유튜브에서 영상이 열립니다. -->
+        <a class="video" id="video" href="https://www.youtube.com/watch?v=BFrOl2mNgIg" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/BFrOl2mNgIg/maxresdefault.jpg" alt="KRIHS-OECD 2024 Knowledge Exchange Seminar of Geospatial Data Sciences 영상의 미리보기 화면">
+          <span>유튜브에서 영상 보기</span>
+        </a>
+        <script>
+          // 유튜브는 웹 주소(http, https)로 열린 페이지에서만 영상을 다른 페이지 안에 넣어 재생하게 해 줍니다.
+          // 그래서 배포한 사이트에서는 미리보기 그림을 재생 화면(iframe)으로 바꾸고,
+          // 컴퓨터의 파일을 바로 연 화면(file://)에서는 미리보기 그림과 링크를 그대로 둡니다.
+          if (location.protocol.indexOf("http") === 0) {
+            var frame = document.createElement("iframe");
+            frame.className = "video";
+            frame.src = "https://www.youtube-nocookie.com/embed/BFrOl2mNgIg";
+            frame.title = "KRIHS-OECD 2024 Knowledge Exchange Seminar of Geospatial Data Sciences 영상";
+            frame.referrerPolicy = "strict-origin-when-cross-origin";
+            frame.allow = "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            frame.allowFullscreen = true;
+            document.getElementById("video").replaceWith(frame);
+          }
+        </script>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
