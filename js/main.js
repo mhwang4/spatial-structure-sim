@@ -375,8 +375,7 @@
     events.appendChild(empty);
   });
   // 처음에는 가장 최근 연도를 보여 줍니다.
-  // TODO: 2024년 기록 작업이 끝나면 처음 선택 탭을 2026으로 되돌립니다: showYear(YEARS[YEARS.length - 1]);
-  showYear("2024");
+  showYear(YEARS[YEARS.length - 1]);
 
   // 소식
   var news = document.getElementById("news-list");

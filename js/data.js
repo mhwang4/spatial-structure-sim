@@ -143,6 +143,60 @@ window.SITE = {
       url: ""
     },
     {
+      date: "2025.12.19",
+      name: "Korea-Japan International Seminar on Micro GeoData Research Trends and Insights",
+      desc: "일본 도쿄도시대학 도시공간정보연구실과 함께 온라인 세미나를 열어, 마이크로 지오데이터를 활용한 연구 성과를 서로 발표하고 토론했습니다.",
+      url: "events/2025-12-19_korea-japan-micro-geodata-seminar/index.html"
+    },
+    {
+      date: "2025.12.03",
+      name: "국토모니터링 활용 생태계 조성 및 발전방안 모색을 위한 연구기관 워크숍",
+      desc: "국토모니터링의 활용 생태계를 조성하고 발전시키는 방안을 찾기 위해 연구기관 워크숍을 열었습니다.",
+      url: ""
+    },
+    {
+      date: "2025.11.07",
+      name: "국토모니터링 성과 활용을 위한 시·도연구원 세미나",
+      desc: "시·도연구원과 세미나를 열어, 국토모니터링 성과 확산을 위한 KRIHS 인터랙티브 리포트 활용방안을 논의했습니다.",
+      url: "events/2025-11-07_regional-institutes-seminar/index.html"
+    },
+    {
+      date: "2025.11.01",
+      name: "한국도시지리학회 2025년 추계학술대회 국토연구원 특별세션",
+      desc: "인구변화에 대응하는 새로운 분석방법을 주제로, POI 빅데이터 기반 중심지 분석, 격자기반 생활여건 양호지역 분석, 생활권 변화 시뮬레이션 모형을 발표했습니다.",
+      url: "events/2025-11-01_urban-geography-session/index.html"
+    },
+    {
+      date: "2025.09.15",
+      name: "\"KRILA-KOSTAT 인구 감소에 대한 지역 대응 국제포럼\" 참석",
+      desc: "한국지방행정연구원과 통계청이 공동 주최한 포럼에 토론자로 참석하여 이 연구사업의 성과와 경험을 공유했습니다.",
+      url: "events/2025-09-15_population-decline-forum/index.html"
+    },
+    {
+      date: "2025.09.02",
+      name: "KRIHS 인터랙티브 리포트 기반 지역 컨설팅을 위한 국토·충청권 공간구조 진단 공동 세미나",
+      desc: "충북연구원과 함께 세미나를 열어 충청권의 공간구조 현황과 국토모니터링 활용 방안을 발표하고, KRIHS 인터랙티브 리포트를 지역 컨설팅에 활용하는 방안을 논의했습니다.",
+      url: "events/2025-09-02_chungbuk-joint-seminar/index.html"
+    },
+    {
+      date: "2025.07.24",
+      name: "OECD 보고서 \"Enhancing Compactness, Connectivity and Accessibility in Korea\" 론칭 세미나 참여",
+      desc: "OECD가 발표한 보고서 론칭 세미나에 토론자로 참여하여 이 연구사업의 성과와 경험을 공유했습니다.",
+      url: "events/2025-07-24_oecd-report-launch-seminar/index.html"
+    },
+    {
+      date: "2025.05.06",
+      name: "KRIHS 인터랙티브 리포트 지자체 활용 사례 수집 자문회의",
+      desc: "KRIHS 인터랙티브 리포트를 지자체가 활용한 사례를 모으기 위해 지역연구원 전문가와 자문회의를 열었습니다.",
+      url: ""
+    },
+    {
+      date: "2025.03.26",
+      name: "모바일 및 마이크로 지오데이터 플랫폼에 관한 국토연-KT 회의",
+      desc: "KT와 함께 모바일 데이터와 마이크로 지오데이터 플랫폼에 관한 회의를 열었습니다.",
+      url: ""
+    },
+    {
       date: "2024.12.16",
       name: "인구감소시대의 지역맞춤형 정책 추진을 위한 데이터 활용 전략 정책간담회",
       desc: "공간구조 변화 시뮬레이션 모형과 재정투입 시나리오 기반 장래인구 추계의 연구 성과를 발표하고, 전문가와 함께 성과의 활용 방향과 정책 수요를 논의했습니다.",

@@ -191,7 +191,8 @@ a.btn:hover, button.btn:hover { background: var(--ink); border-color: var(--ink)
 .btn-mini { display: inline-block; margin-left: 10px; padding: 1px 9px; border: 1.5px solid var(--brand); color: var(--brand); font-size: 13px; font-weight: 700; text-decoration: none; vertical-align: 1px; transition: background-color 0.15s, color 0.15s; }
 .btn-mini:hover { background: var(--brand); color: var(--bg); }
 /* 행사 자료 페이지(events/행사폴더/index.html)의 제목과 자료 링크 목록 */
-.event-page h1 { font-size: clamp(24px, 3vw, 34px); }
+/* 행사 제목은 1280px 화면에서 한 줄에 들어가도록 폭 제한을 풀고 글자를 조금 작게 씁니다. */
+.event-page h1 { font-size: clamp(22px, 2.05vw, 26px); max-width: none; }
 .event-page h1 + p { margin-top: 16px; }
 .event-page h2 { margin-top: 36px; font-size: 20px; }
 /* 행사 자료 페이지에 넣는 유튜브 영상. 가로세로 비율을 16:9로 유지합니다. */
