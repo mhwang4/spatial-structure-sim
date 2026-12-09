@@ -182,6 +182,14 @@ a.btn:hover, button.btn:hover { background: var(--ink); border-color: var(--ink)
 /* 연구보고서 카드 세 장의 그림, 연도, 제목, 질문, 설명, 목록, 버튼이 같은 높이에서 시작하도록 줄을 맞춥니다.
    subgrid는 카드 안의 줄 높이를 바깥 격자(.cards)의 줄에 맞추는 기능입니다. */
 #year-cards .year { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 12px; align-items: start; }
+/* 사업보고서 카드: 연도, 핵심 결과, 보고서 목록이 세 장에서 같은 높이에 시작하도록 줄을 맞춥니다. */
+#biz-cards .year { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 12px; align-items: start; }
+.reports { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.reports li { border-bottom: 1px solid var(--line); }
+.rep { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 0; color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none; }
+.rep .btn-mini { flex: none; margin-left: 0; }
+a.rep:hover .btn-mini { background: var(--brand); color: var(--bg); }
+.btn-mini.btn-mini-off { border-color: var(--line); color: var(--sub); }
 .thumb { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: var(--plane); }
 .plane .thumb { background: var(--bg); }
 .tag {

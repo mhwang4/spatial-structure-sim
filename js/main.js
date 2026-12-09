@@ -278,14 +278,23 @@
 
   // 연차별 사업보고서
   var biz = document.getElementById("biz-cards");
-  S.bizReports.forEach(function (b) {
+  S.bizYears.forEach(function (b) {
     var card = el("article", "card year");
     card.appendChild(el("span", "label", b.label + " · " + b.year));
-    card.appendChild(el("h3", "", b.title));
     card.appendChild(el("p", "", b.result));
-    var btns = el("div", "btns");
-    btns.appendChild(button("사업보고서", b.url));
-    card.appendChild(btns);
+    // 그해의 보고서를 한 줄씩 넣습니다. 링크가 있으면 줄 전체가 링크가 됩니다.
+    var list = el("ul", "reports");
+    S.bizReports.forEach(function (r) {
+      if (r.year !== b.year) return;
+      var li = el("li");
+      var row = el(r.url ? "a" : "div", "rep");
+      if (r.url) { row.href = r.url; row.target = "_blank"; row.rel = "noopener"; }
+      row.appendChild(el("span", "", r.title));
+      row.appendChild(el("span", r.url ? "btn-mini" : "btn-mini btn-mini-off", r.url ? "보고서" : "준비 중"));
+      li.appendChild(row);
+      list.appendChild(li);
+    });
+    card.appendChild(list);
     biz.appendChild(card);
   });
 
