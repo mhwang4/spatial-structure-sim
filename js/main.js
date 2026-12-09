@@ -379,6 +379,8 @@
 
   // 소식
   var news = document.getElementById("news-list");
+  // 소식이 한 건도 없으면 섹션을 통째로 숨깁니다.
+  if (!S.news.length) document.getElementById("news").hidden = true;
   S.news.forEach(function (n) {
     var li = el("li");
     li.appendChild(el("span", "date", n.date));
@@ -400,7 +402,8 @@
 
   // 스크롤할 때 지금 보고 있는 섹션의 메뉴를 표시합니다.
   // IntersectionObserver는 요소가 화면의 정해진 구역에 들어오고 나가는 때를 알려 주는 브라우저 기능입니다.
-  var links = document.querySelectorAll(".site-header nav a");
+  // 상단 메뉴와 오른쪽 이동 메뉴의 점을 함께 표시합니다.
+  var links = document.querySelectorAll(".site-header nav a, .side .dot");
   var watcher = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
