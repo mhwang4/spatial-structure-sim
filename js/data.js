@@ -143,10 +143,22 @@ window.SITE = {
       url: ""
     },
     {
+      date: "2024.12.16",
+      name: "인구감소시대의 지역맞춤형 정책 추진을 위한 데이터 활용 전략 정책간담회",
+      desc: "공간구조 변화 시뮬레이션 모형과 재정투입 시나리오 기반 장래인구 추계의 연구 성과를 발표하고, 전문가와 함께 성과의 활용 방향과 정책 수요를 논의했습니다.",
+      url: "events/2024-12-16_data-strategy-policy-meeting/index.html"
+    },
+    {
       date: "2024.10.31",
       name: "KRIHS-OECD 2024 Knowledge Exchange Seminar of Geospatial Data Sciences",
       desc: "장래인구 추계방법과 중심지·기능연계권 분석 방법의 국제 동향을 공유했습니다.",
       url: "events/2024-10-31_krihs-oecd-seminar/index.html"
+    },
+    {
+      date: "2024.09.27",
+      name: "데이터 시각화 도구 활용을 위한 국토연-SPH-더큼 교류회",
+      desc: "데이터 시각화의 실무 경험을 나누고, 태블로(Tableau)를 비롯한 시각화 도구의 활용방안과 협업 가능성을 논의했습니다.",
+      url: "events/2024-09-27_dataviz-tool-exchange/index.html"
     },
     {
       date: "2024.07~09",
@@ -159,12 +171,6 @@ window.SITE = {
       name: "한국도시지리학회 2024년 하계학술대회 국토연구원 특별세션",
       desc: "국토모니터링연구센터를 소개하고 격자단위 국토통계지도, 중심지 분석도구, 국토 모니터링 추진 방향을 발표한 뒤, 학계와 연구기관의 협력 방향을 토론했습니다.",
       url: "events/2024-06-14_urban-geography-session/index.html"
-    },
-    {
-      date: "TODO: 날짜",
-      name: "데이터 기업과의 지식교류회",
-      desc: "가계신용 빅데이터와 데이터 시각화 서비스를 제공하는 민간기업과 두 차례 교류했습니다.",
-      url: ""
     },
     {
       date: "2024.03~06",
@@ -189,6 +195,12 @@ window.SITE = {
       name: "용인시·통영시 도시기본계획 공간구조 분석 2차 컨설팅",
       desc: "국토교통부 국토모니터링 사업 지원의 일환으로, 용인시와 통영시의 도시기본계획 수립에 필요한 공간구조 분석을 컨설팅했습니다.",
       url: ""
+    },
+    {
+      date: "2024.02.01",
+      name: "국토연-KCB 데이터 교류회",
+      desc: "국토연구 분야의 KCB 데이터 활용 경험과 빅데이터 서비스 운영 사례를 나누고, 데이터 협업 가능성을 논의했습니다.",
+      url: "events/2024-02-01_krihs-kcb-data-exchange/index.html"
     },
     {
       date: "2024.01.30",
