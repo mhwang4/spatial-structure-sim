@@ -64,6 +64,8 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
   z-index: 5;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
+  /* 좌우 여백을 본문 띠(.band)와 같은 자리에 두어 메뉴와 본문의 왼쪽 끝을 맞춥니다. */
+  padding: 4px max(5vw, 16px);
 }
 .site-header .wrap {
   display: flex;
@@ -71,7 +73,6 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
   align-items: center;
   justify-content: space-between;
   gap: 0 24px;
-  padding: 4px max(5vw, 16px);
 }
 .site-header a {
   display: inline-flex;
@@ -219,7 +220,8 @@ a.btn:hover, button.btn:hover { background: var(--ink); border-color: var(--ink)
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
 }
-.news .date { font-size: clamp(20px, 2vw, 24px); font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; }
+/* 날짜는 한 줄에 들어가도록 글자를 줄이고 줄 바꿈을 막습니다. */
+.news .date { font-size: 18px; font-weight: 900; line-height: 1.45; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .news .btn { margin-top: 8px; }
 
 /* 분석 도구의 기능 목록 */
