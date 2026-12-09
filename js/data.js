@@ -125,22 +125,76 @@ window.SITE = {
   // url에는 공개 행사의 자료 페이지(events/행사폴더/index.html) 경로나 영상 같은 외부 주소를 적습니다. 비워 두면 버튼이 나오지 않습니다.
   events: [
     {
-      date: "2026.09.11, 09.21",
-      name: "시뮬레이션 모형 적용 실무 TF 회의",
-      desc: "S-Sim의 활용성과 계획 적용방안 수정안을 검토했습니다.",
+      date: "2026.12.21",
+      name: "일본 도쿄대학 공간정보과학연구센터와의 MyCity Forecast 2.0 국제 세미나",
+      desc: "일본 도쿄대학 공간정보과학연구센터와 함께 MyCity Forecast 2.0의 최신 동향을 주제로 국제 세미나를 열 예정입니다.",
       url: ""
+    },
+    {
+      date: "2026.11.23",
+      name: "2026년 국토모니터링 성과 활용 정책 세미나",
+      desc: "KRIHS 인터랙티브 리포트를 이용해 국토모니터링 성과를 공유한 사례가 소개되었습니다.",
+      url: "events/2026-11-23_monitoring-policy-seminar/index.html"
+    },
+    {
+      date: "2026.11.04",
+      name: "Institute of Vietnam and World Economy(VASS) 지식 교류 세미나",
+      desc: "베트남의 Institute of Vietnam and World Economy(VASS)와 지식 교류 세미나를 열고 KRIHS Interactive Report를 소개하였습니다.",
+      url: "events/2026-11-04_vass-knowledge-exchange-seminar/index.html"
+    },
+    {
+      date: "2026.10.28",
+      name: "일본 계량계획연구소(IBS)와의 데이터 드리븐 공간계획 국제 세미나",
+      desc: "일본 계량계획연구소(IBS)와 함께 데이터 드리븐 공간계획을 주제로 국제 세미나를 열었습니다.",
+      url: "events/2026-10-28_ibs-data-driven-planning-seminar/index.html"
+    },
+    {
+      date: "2026.10.02",
+      name: "KRIHS 인터랙티브 리포트 활용 확대를 위한 지역연구원 협업방안 논의",
+      desc: "KRIHS 인터랙티브 리포트의 활용을 넓히기 위해 지역연구원과 협업하는 방안을 논의했습니다.",
+      url: ""
+    },
+    {
+      date: "2026.09.21",
+      name: "공간구조 분석·시뮬레이션 모형의 공간계획 적용을 위한 3차 TF 회의",
+      desc: "시뮬레이션 분석도구와 활용 가이드의 개발 중간 성과를 공유하고, 도시·군기본계획과 광역도시계획에 분석도구를 적용하는 방안과 가이드의 개선 방안을 논의했습니다.",
+      url: "events/2026-09-21_tf-3/index.html"
+    },
+    {
+      date: "2026.09.11",
+      name: "공간구조 시뮬레이션 분석도구 활용성 개선 및 적용방안 자문회의",
+      desc: "S-Sim을 TF와 지역연구원 전문가에게 시연하고, 개선방향에 관한 의견을 들었습니다.",
+      url: "events/2026-09-11_ssim-advisory-meeting/index.html"
     },
     {
       date: "2026.06.11",
-      name: "시뮬레이션 모형 적용 실무 TF 회의",
+      name: "공간구조 분석·시뮬레이션 모형의 공간계획 적용을 위한 2차 TF 회의",
       desc: "시뮬레이션 모형을 도시 계획과 광역 계획에 적용하는 방안을 공유하고 실효성을 논의했습니다.",
+      url: "events/2026-06-11_tf-2/index.html"
+    },
+    {
+      date: "2026.04.28",
+      name: "충남연구원 자문회의 발표",
+      desc: "충남연구원과의 자문회의에서 국토모니터링 국토공간거점지도의 활용사례로 2차년도 연구 성과인 중심지-생활권 설정 모형을 소개했습니다.",
+      url: "events/2026-04-28_chungnam-advisory-meeting/index.html"
+    },
+    {
+      date: "2026.04.14",
+      name: "충북 지역개발계획 지원을 위한 인터랙티브 리포트 활용방안 논의",
+      desc: "충북의 지역개발계획 수립을 지원하기 위해 KRIHS 인터랙티브 리포트를 활용하는 방안을 논의했습니다.",
       url: ""
     },
     {
+      date: "2026.03.18",
+      name: "광주연구원 자문회의 발표",
+      desc: "광주연구원과의 자문회의에서 2차년도 연구 성과인 중심지-생활권 설정 모형을 소개했습니다.",
+      url: "events/2025-11-01_urban-geography-session/03_catchment-simulation-slides.pdf"
+    },
+    {
       date: "2026.03.04",
-      name: "시뮬레이션 모형 적용 실무 TF 회의",
+      name: "공간구조 분석·시뮬레이션 모형의 공간계획 적용을 위한 1차 TF 회의",
       desc: "지역의 계획 수립 현안과 모형 개발 성과를 공유하고 협업 방향을 논의했습니다.",
-      url: ""
+      url: "events/2026-03-04_tf-1/index.html"
     },
     {
       date: "2025.12.19",
