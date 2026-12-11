@@ -294,6 +294,15 @@
       li.appendChild(row);
       list.appendChild(li);
     });
+    // 목록의 마지막 줄을 누르면 행사/활동 기록으로 가서 그해의 탭을 엽니다.
+    var evLi = el("li");
+    var evRow = el("a", "rep");
+    evRow.href = "#events";
+    evRow.addEventListener("click", function () { showYear(b.year); });
+    evRow.appendChild(el("span", "", "행사/활동 기록"));
+    evRow.appendChild(el("span", "btn-mini", "보기"));
+    evLi.appendChild(evRow);
+    list.appendChild(evLi);
     card.appendChild(list);
     biz.appendChild(card);
   });
