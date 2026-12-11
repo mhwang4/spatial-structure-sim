@@ -327,15 +327,27 @@
   var maps = document.getElementById("map-cards");
   S.maps.forEach(function (m) {
     var card = el("article", "card");
-    card.appendChild(m.img ? image("thumb", m.img, m.imgAlt) : el("div", "thumb"));
-    card.appendChild(el("span", "tag" + (m.status === "공개" ? " tag-on" : ""), m.status));
+    var thumb = m.img ? image("thumb", m.img, m.imgAlt) : el("div", "thumb");
+    // 주소가 있으면 그림 자체가 새 창으로 여는 링크가 됩니다. 오른쪽 아래의 "열기" 표시로 누를 수 있음을 알립니다.
+    if (m.url) {
+      var open = el("a", "thumb-link");
+      open.href = m.url;
+      open.target = "_blank";
+      open.rel = "noopener";
+      open.setAttribute("aria-label", m.title + " 열기(새 창)");
+      open.appendChild(thumb);
+      open.appendChild(el("span", "thumb-open", "열기 ↗"));
+      card.appendChild(open);
+    } else {
+      card.appendChild(thumb);
+    }
+    // 상태 표시 옆에 "1차년도 · 2024" 같은 연도를 붙입니다.
+    var meta = el("div", "mapmeta");
+    meta.appendChild(el("span", "tag" + (m.status === "공개" ? " tag-on" : ""), m.status));
+    if (m.year) meta.appendChild(el("span", "label", m.year));
+    card.appendChild(meta);
     card.appendChild(el("h3", "", m.title));
     card.appendChild(el("p", "", m.desc));
-    if (m.url) {
-      var btns = el("div", "btns");
-      btns.appendChild(button("콘텐츠 열기", m.url));
-      card.appendChild(btns);
-    }
     maps.appendChild(card);
   });
 
@@ -411,6 +423,7 @@
 
   // 하단
   fill("host", S.host);
+  fill("partners", S.partners.join("\n"));
   fill("license", S.license);
   // 문의 문구에서 "메일"이라는 낱말만 메일 쓰기 링크로 바꿉니다.
   var contact = document.getElementById("contact"), cut = S.contact.indexOf("메일");
